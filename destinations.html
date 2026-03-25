@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Destinations | Discover Kyrgyzstan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #e5e7eb;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    .page-hero {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(13,17,23,0.4) 0%,
+        rgba(13,17,23,0.75) 50%,
+        rgba(13,17,23,1) 100%
+      ),
+      url('https://s3.amazonaws.com/iexplore_web/images/assets/000/006/303/original/kyrgyzstan.jpg?1443185481');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active::after { width: 100%; }
+
+    .section-divider {
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      height: 1px;
+      border: none;
+    }
+
+    .dest-section {
+      scroll-margin-top: 80px;
+    }
+
+    .why-badge {
+      background: rgba(220,38,38,0.12);
+      border: 1px solid rgba(220,38,38,0.25);
+    }
+
+    .reason-item {
+      border-left: 2px solid rgba(220,38,38,0.4);
+      padding-left: 16px;
+      transition: border-color 0.3s;
+    }
+    .reason-item:hover {
+      border-left-color: #dc2626;
+    }
+
+    .flag-sun {
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .dest-num {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(220,38,38,0.12);
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .photo-gallery .featured {
+      grid-column: span 2;
+      height: 350px; 
+    }
+    .photo-gallery .sub-img {
+      height: 200px;
+    }
+
+    .tip-box {
+      background: rgba(220,38,38,0.07);
+      border: 1px solid rgba(220,38,38,0.2);
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(220,38,38,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-dot:hover, .nav-dot.active {
+      background: #dc2626;
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 768px) {
+      .nav-dots { display: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-red-900 border-opacity-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-cinzel font-bold text-white text-lg tracking-wider">KYRGYZSTAN</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Home</a>
+        <a href="destinations.html" class="nav-link active text-sm font-medium text-white tracking-widest uppercase">Destinations</a>
+        <a href="culture.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Culture</a>
+        <a href="about.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">About</a>
+      </div>
+      <button class="md:hidden text-gray-400 hover:text-white" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4">
+      <a href="index.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Home</a>
+      <a href="destinations.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Destinations</a>
+      <a href="culture.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Culture</a>
+      <a href="about.html" class="nav-link active text-sm font-medium text-white tracking-widest uppercase">About</a>
+    </div>
+  </nav>
+
+  <!-- Side Nav Dots -->
+  <div class="nav-dots">
+    <div class="nav-dot active" onclick="scrollTo('issyk-kul')" title="Issyk-Kul"></div>
+    <div class="nav-dot" onclick="scrollTo('ala-archa')" title="Ala-Archa"></div>
+    <div class="nav-dot" onclick="scrollTo('song-kul')" title="Song-Kul"></div>
+    <div class="nav-dot" onclick="scrollTo('osh')" title="Osh"></div>
+    <div class="nav-dot" onclick="scrollTo('tash-rabat')" title="Tash Rabat"></div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-40 pb-24 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-red-400 text-xs tracking-widest uppercase font-semibold mb-4">The Bucket List</p>
+      <h1 class="font-cinzel text-5xl md:text-7xl font-black text-white mb-6">5 Must-Go<br/>Destinations</h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+        Kyrgyzstan ranked 5th Best Adventure Destination on Earth. Here are the five places every visitor absolutely must experience.
+      </p>
+    </div>
+    <!-- Quick Jump Nav -->
+    <div class="flex flex-wrap justify-center gap-3 mt-10">
+      <a href="#issyk-kul" class="bg-gray-900 border border-gray-700 hover:border-red-500 text-gray-300 hover:text-white text-xs px-4 py-2 rounded-full transition-all uppercase tracking-wider">01 · Issyk-Kul</a>
+      <a href="#ala-archa" class="bg-gray-900 border border-gray-700 hover:border-red-500 text-gray-300 hover:text-white text-xs px-4 py-2 rounded-full transition-all uppercase tracking-wider">02 · Ala-Archa</a>
+      <a href="#song-kul" class="bg-gray-900 border border-gray-700 hover:border-red-500 text-gray-300 hover:text-white text-xs px-4 py-2 rounded-full transition-all uppercase tracking-wider">03 · Song-Kul</a>
+      <a href="#osh" class="bg-gray-900 border border-gray-700 hover:border-red-500 text-gray-300 hover:text-white text-xs px-4 py-2 rounded-full transition-all uppercase tracking-wider">04 · Osh</a>
+      <a href="#tash-rabat" class="bg-gray-900 border border-gray-700 hover:border-red-500 text-gray-300 hover:text-white text-xs px-4 py-2 rounded-full transition-all uppercase tracking-wider">05 · Tash Rabat</a>
+    </div>
+  </section>
+
+  <!--DESTINATION 01: ISSYK-KUL LAKE-->
+  <section id="issyk-kul" class="dest-section py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="relative mb-12">
+        <span class="dest-num">01</span>
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Destination No.01</p>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-bold text-white">Issyk-Kul Lake</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">2nd Largest Alpine Lake</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Northeast Kyrgyzstan</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Best: Jun–Sep</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <!-- Content -->
+        <div class="flex-1 order-2 lg:order-1">
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            Issyk-Kul  meaning "warm lake" in Kyrgyz  is the jewel of Kyrgyzstan. Sitting at 1,609 meters above sea level, 
+            it is the world's second-largest alpine lake, stretching 182 km long and 60 km wide. Fed by over 100 rivers but 
+            draining into none, it never freezes  even in the coldest winters.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            The lake is framed by two dramatic mountain ranges: the Kungei-Alatau ("facing the sun") in the north 
+            and the Terskey-Alatau ("away from the sun") in the south. The contrast between blue water, snow-capped peaks, 
+            and golden grasslands is simply breathtaking.
+          </p>
+
+          <h3 class="font-cinzel text-xl font-bold text-white mb-5">Why You Must Go</h3>
+          <div class="space-y-5">
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">World-Class Scenery</h4>
+              <p class="text-gray-400 text-sm">The sapphire lake surrounded by glacier-capped peaks creates some of the most photogenic landscapes in all of Central Asia  rivaling the Swiss Alps.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Eagle Hunting Demonstrations</h4>
+              <p class="text-gray-400 text-sm">The southern shore near Bokonbayevo is the best place in the world to witness Kyrgyz eagle hunters demonstrate their UNESCO-recognized ancient craft.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Sandy Beaches & Resort Life</h4>
+              <p class="text-gray-400 text-sm">The northern shore is lined with resorts and sandy beaches. Swimming in the slightly salty, mineral-rich lake is said to have therapeutic properties.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Skazka Canyon (Fairy Tale Canyon)</h4>
+              <p class="text-gray-400 text-sm">On the southern shore, the sandstone Skazka Canyon features dramatic red rock formations that local legend says are a dragon frozen in time.</p>
+            </div>
+          </div>
+
+          <!-- Tip Box -->
+          <div class="tip-box rounded-2xl p-6 mt-8">
+            <h4 class="text-red-400 font-semibold mb-2 flex items-center gap-2">Traveler's Tip</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Visit the southern shore for more authentic experiences, fewer crowds, and stunning canyon scenery. 
+              From Bishkek, take a shared taxi or marshrutka  the journey takes about 5 hours and costs around 400 som.
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="flex-1 order-1 lg:order-2">
+          <div class="photo-gallery">
+            <div class="featured rounded-2xl overflow-hidden">
+              <img src="https://indyguide-web-development.s3.us-east-2.amazonaws.com/listings/images/thumbnail/Issyk-Kul-Lake-1698915000219.webp"
+                alt="Issyk-Kul Lake" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://d3w13n53foase7.cloudfront.net/medium_canyon-skazka-a-fairy-tale-valley-on-the-way-to-issyk-kul-dr9v_image.jpg"
+                alt="Skazka Canyon" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
+              <div class="text-center p-4">
+                <p class="text-red-400 font-cinzel text-2xl font-bold">668 m</p>
+                <p class="text-gray-500 text-xs mt-1">Maximum Depth</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">182 km</p>
+                <p class="text-gray-500 text-xs mt-1">Length</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">1,609 m</p>
+                <p class="text-gray-500 text-xs mt-1">Altitude</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- DESTINATION 02: ALA-ARCHA NATIONAL PARK -->
+  <section id="ala-archa" class="dest-section py-24 px-6 bg-black bg-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative mb-12">
+        <span class="dest-num">02</span>
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Destination No.02</p>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-bold text-white">Ala-Archa<br/>National Park</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">40 km from Bishkek</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Tian Shan Mountains</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Year-Round</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <!-- Photo Gallery -->
+        <div class="flex-1">
+          <div class="photo-gallery">
+            <div class="featured rounded-2xl overflow-hidden">
+              <img src="https://res.klook.com/images/w_1200,h_630,c_fill,q_65/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/kncru95ihoe84vcnfnwi/Explore%20the%20Beauty%20of%20National%20Park%20Ala%20Archa%20and%20City%20Tour.jpg"
+                alt="Ala-Archa National Park" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://indyguide-web-development.s3.us-east-2.amazonaws.com/listings/images/thumbnail/Amazing-Hike-To-The-Ala-archa-National-Park-1676139874634.webp"
+                alt="Tian Shan" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
+              <div class="text-center p-4">
+                <p class="text-red-400 font-cinzel text-2xl font-bold">4,895 m</p>
+                <p class="text-gray-500 text-xs mt-1">Highest Peak</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">200 km²</p>
+                <p class="text-gray-500 text-xs mt-1">Park Area</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">50+</p>
+                <p class="text-gray-500 text-xs mt-1">Peaks Over 4,000m</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-1">
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            Ala-Archa National Park is Kyrgyzstan's most accessible alpine playground  just 40 km from the capital Bishkek. 
+            The name means "colorful juniper" in Kyrgyz, referencing the aromatic trees locals burn to ward off evil spirits. 
+            The park rises from 1,500 meters at its entrance to nearly 4,895 meters at its highest peak.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            From dramatic waterfalls to glaciers, from summer wildflower meadows to icy winter peaks, Ala-Archa transforms 
+            with every season. It is where Bishkek residents come for weekend picnics and where international climbers 
+            come to conquer some of the Tian Shan's most formidable faces.
+          </p>
+
+          <h3 class="font-cinzel text-xl font-bold text-white mb-5">Why You Must Go</h3>
+          <div class="space-y-5">
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Incredible Trekking Routes</h4>
+              <p class="text-gray-400 text-sm">Multiple trails from easy river walks to challenging glacier ascents. The Ak-Sai waterfall trail and the climb to Racek Hut are especially popular.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">World-Class Mountaineering</h4>
+              <p class="text-gray-400 text-sm">Over 50 peaks above 4,000m make Ala-Archa a playground for serious climbers. The Uchitel and Korona peaks challenge even experienced alpinists.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Wildflower Meadows</h4>
+              <p class="text-gray-400 text-sm">In summer (June–August), the lower valleys burst into color with wildflowers. Autumn brings gold and crimson foliage to the river forests  equally spectacular.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Day Trip Convenience</h4>
+              <p class="text-gray-400 text-sm">Unlike most of Kyrgyzstan's wilderness, Ala-Archa is only a 45-minute drive from Bishkek  making it perfect even for short visits or as an introduction to the country.</p>
+            </div>
+          </div>
+
+          <div class="tip-box rounded-2xl p-6 mt-8">
+            <h4 class="text-red-400 font-semibold mb-2">Traveler's Tip</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Visit early morning to avoid crowds and get the best mountain photography light. 
+              The park entrance fee is minimal. Bring layers  temperatures drop sharply with altitude even in summer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- DESTINATION 03: SONG-KUL LAKE -->
+  <section id="song-kul" class="dest-section py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative mb-12">
+        <span class="dest-num">03</span>
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Destination No.03</p>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-bold text-white">Song-Kul Lake</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">3,016 m Altitude</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">2nd Largest Lake</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Best: Jun–Sep</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <div class="flex-1 order-2 lg:order-1">
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            If Issyk-Kul is Kyrgyzstan's grand lake, Song-Kul is its soul. Perched at over 3,000 meters above sea level, 
+            this high-altitude freshwater lake sits in a vast open plateau, ringed by rolling pastures where nomadic Kyrgyz 
+            families set up their yurt camps every summer.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            Reachable only from June to September due to heavy snowfall closing the mountain passes, Song-Kul rewards 
+            its visitors with an experience that feels untouched by time  galloping horses, herds of sheep, 
+            the sound of a komuz drifting from a yurt at dusk, and a sky full of stars unmatched anywhere on Earth.
+          </p>
+
+          <h3 class="font-cinzel text-xl font-bold text-white mb-5">Why You Must Go</h3>
+          <div class="space-y-5">
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Live the Nomadic Life</h4>
+              <p class="text-gray-400 text-sm">Stay overnight in a traditional yurt camp with a local Kyrgyz family  drink kymyz, eat beshbarmak, and wake to a sunrise over the lake that will stay with you forever.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Horseback Trek to the Lake</h4>
+              <p class="text-gray-400 text-sm">The classic approach is to ride on horseback from the village of Kyzart over the mountain pass  a 2–3 day trek that is the quintessential Kyrgyz adventure experience.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Unrivaled Stargazing</h4>
+              <p class="text-gray-400 text-sm">At 3,016 meters, with minimal light pollution and crystal-clear mountain air, the night sky over Song-Kul is among the most spectacular in the world. The Milky Way is visible to the naked eye.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Wildlife & Solitude</h4>
+              <p class="text-gray-400 text-sm">Unlike Issyk-Kul, Song-Kul sees fewer tourists  offering genuine peace, wild horses roaming free, migratory birds, and the meditative silence of Central Asian highland wilderness.</p>
+            </div>
+          </div>
+
+          <div class="tip-box rounded-2xl p-6 mt-8">
+            <h4 class="text-red-400 font-semibold mb-2">Traveler's Tip</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              With a 4x4 vehicle, you can reach Song-Kul from Bishkek in about 4 hours. Altitude sickness is real  spend a 
+              day acclimatizing in Kochkor first. Book a yurt stay in advance during peak season (July–August).
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-1 order-1 lg:order-2">
+          <div class="photo-gallery">
+            <div class="featured rounded-2xl overflow-hidden">
+              <img src="https://cdn.explorekazakhstan.net/images/tours/47/2_900x504.webp"
+                alt="Song-Kul Lake" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/15/71/e5/ed.jpg"
+                alt="Yurt Camp" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
+              <div class="text-center p-4">
+                <p class="text-red-400 font-cinzel text-2xl font-bold">3,016 m</p>
+                <p class="text-gray-500 text-xs mt-1">Altitude</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">Jun–Sep</p>
+                <p class="text-gray-500 text-xs mt-1">Open Season</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">270 km²</p>
+                <p class="text-gray-500 text-xs mt-1">Lake Area</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- DESTINATION 04: OSH CITY -->
+  <section id="osh" class="dest-section py-24 px-6 bg-black bg-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative mb-12">
+        <span class="dest-num">04</span>
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Destination No.04</p>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-bold text-white">Osh City</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">3,000 Years Old</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Cultural Capital</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">South Kyrgyzstan</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <div class="flex-1">
+          <div class="photo-gallery">
+            <div class="featured rounded-2xl overflow-hidden">
+              <img src="https://kyrgyzstan-tourism.com/wp-content/uploads/2019/03/Osh_Slide.jpg"
+                alt="Osh City" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-gray-900 flex items-center justify-center">
+              <div class="text-center p-4">
+                <p class="text-red-400 font-cinzel text-2xl font-bold">3,000+</p>
+                <p class="text-gray-500 text-xs mt-1">Years of History</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">UNESCO</p>
+                <p class="text-gray-500 text-xs mt-1">World Heritage Site</p>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://www.advantour.com/img/kyrgyzstan/osh/osh-museum.jpg"
+                alt="Suleiman-TooOsh Bazaar" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            Osh is the ancient soul of Kyrgyzstan  a city that has been continuously inhabited for over 3,000 years 
+            and has stood as a key trading post on the Silk Road for millennia. Known as the "Southern Capital," 
+            it is the most culturally diverse and historically rich city in the country.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            At its heart towers Suleiman-Too (Solomon's Mountain)  the only UNESCO World Heritage Site in all of Kyrgyzstan. 
+            This sacred limestone mountain has attracted pilgrims for centuries, from pre-Islamic shamans to Muslim worshippers. 
+            The conqueror Babur, who would go on to found the Mughal Empire in India, is said to have meditated here.
+          </p>
+
+          <h3 class="font-cinzel text-xl font-bold text-white mb-5">Why You Must Go</h3>
+          <div class="space-y-5">
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Suleiman-Too (UNESCO)</h4>
+              <p class="text-gray-400 text-sm">Kyrgyzstan's only UNESCO World Heritage Site  this sacred mountain houses ancient cave paintings, Islamic shrines, and a museum built inside the rock itself.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Jayma Bazaar  2,000 Years Old</h4>
+              <p class="text-gray-400 text-sm">One of the largest open-air bazaars in Central Asia, operating on the same ground for over 2,000 years. Spices, silks, fresh produce, and local crafts overflow in a sensory explosion.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Best Food in Kyrgyzstan</h4>
+              <p class="text-gray-400 text-sm">Osh's multicultural heritage (Kyrgyz, Uzbek, Tajik, Dungan) means its food scene is unmatched anywhere in the country. The plov here is legendary across Central Asia.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Living History</h4>
+              <p class="text-gray-400 text-sm">Walking Osh's streets is walking through 3,000 years of Silk Road civilization. Soviet architecture, ancient shrines, and traditional bazaars coexist in remarkable harmony.</p>
+            </div>
+          </div>
+
+          <div class="tip-box rounded-2xl p-6 mt-8">
+            <h4 class="text-red-400 font-semibold mb-2">Traveler's Tip</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Visit Jayma Bazaar on Sunday for the liveliest atmosphere  Monday is the quietest day. 
+              Climb Suleiman-Too at sunrise for panoramic views over the city before the heat sets in. 
+              Osh is also a gateway to southern Kyrgyzstan's untouched landscapes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- DESTINATION 05: TASH RABAT -->
+  <section id="tash-rabat" class="dest-section py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative mb-12">
+        <span class="dest-num">05</span>
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Destination No.05</p>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-bold text-white">Tash Rabat<br/>Caravanserai</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">15th Century</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Naryn Province</span>
+          <span class="why-badge text-red-300 text-xs px-3 py-1 rounded-full">Silk Road Heritage</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+        <div class="flex-1 order-2 lg:order-1">
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            Deep in a remote valley in the Naryn province, at 3,200 meters above sea level, stands one of Central Asia's 
+            greatest surviving Silk Road monuments  the Tash Rabat Caravanserai. Built in the 15th century from 
+            dark stone, this remarkably intact fortress once sheltered traders, merchants, and pilgrims crossing 
+            the mountains between Kyrgyzstan and China.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            The caravanserai has over 30 rooms arranged around a domed central hall, complete with a dungeon, 
+            a well, and a mosque. The surrounding valley feels prehistoric  yurts dot the pastures where nomads 
+            have grazed their livestock for centuries, and the stone fortress emerges from the mountainside 
+            like a mirage from another era.
+          </p>
+
+          <h3 class="font-cinzel text-xl font-bold text-white mb-5">Why You Must Go</h3>
+          <div class="space-y-5">
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Living Silk Road Monument</h4>
+              <p class="text-gray-400 text-sm">One of the only intact caravanserais remaining in Central Asia  a place that has witnessed centuries of trade, culture exchange, and human migration between East and West.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Remote Mountain Drama</h4>
+              <p class="text-gray-400 text-sm">The journey through Naryn's wild landscape is half the experience. The remote valley setting, with horses grazing outside the stone walls, is hauntingly beautiful and utterly unique.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Most Authentic Nomadic Setting</h4>
+              <p class="text-gray-400 text-sm">The yurt camps beside Tash Rabat offer the most atmospheric nomadic stay in all of Kyrgyzstan  waking to mist over the valley, with wild horses just outside your felt walls.</p>
+            </div>
+            <div class="reason-item">
+              <h4 class="text-white font-semibold mb-1">Gateway to China's Torugart Pass</h4>
+              <p class="text-gray-400 text-sm">Tash Rabat sits on the ancient route to China. The Torugart Pass nearby was once the main overland crossing for Silk Road merchants  still passable today for adventurous travelers.</p>
+            </div>
+          </div>
+
+          <div class="tip-box rounded-2xl p-6 mt-8">
+            <h4 class="text-red-400 font-semibold mb-2">Traveler's Tip</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Use the town of Naryn as your base  it's the best staging point for Tash Rabat, Song-Kul, and Kel-Suu Lake. 
+              Roads are rough  a 4x4 is essential. Allow extra time: a 50 km drive in Naryn can take 5 hours due to road conditions.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <div class="photo-gallery">
+            <div class="featured rounded-2xl overflow-hidden">
+              <img src="https://doctourkyrgyz.com/wp-content/uploads/2025/03/4-Tash-Rabat-Caravanserai--1024x629.jpg"
+                alt="Tash Rabat Caravanserai" class="w-full h-full object-cover"/>
+            </div>
+            
+            <div class="sub-img rounded-2xl overflow-hidden">
+              <img src="https://bambootravel.co.uk/files/img_cache/73460/1400__1752660570_770x500pxAerialView.jpg?1752660887"
+                alt="Yurt near Tash Rabat" class="w-full h-full object-cover"/>
+            </div>
+
+            <div class="sub-img rounded-2xl overflow-hidden bg-gray-900 flex items-center justify-center border border-gray-800">
+              <div class="text-center p-4">
+                <p class="text-red-400 font-cinzel text-2xl font-bold">15th C.</p>
+                <p class="text-gray-500 text-xs mt-1">Year Built</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">3,200 m</p>
+                <p class="text-gray-500 text-xs mt-1">Altitude</p>
+                <p class="text-red-400 font-cinzel text-2xl font-bold mt-3">30+</p>
+                <p class="text-gray-500 text-xs mt-1">Rooms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY TABLE -->
+  <section class="py-20 px-6 bg-black bg-opacity-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-cinzel text-3xl font-bold text-white">Your Kyrgyzstan Bucket List</h2>
+        <p class="text-gray-500 mt-3">All five destinations at a glance</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-red-900 border-opacity-40">
+              <th class="text-left py-4 px-4 text-red-400 font-semibold tracking-widest uppercase text-xs">#</th>
+              <th class="text-left py-4 px-4 text-red-400 font-semibold tracking-widest uppercase text-xs">Destination</th>
+              <th class="text-left py-4 px-4 text-red-400 font-semibold tracking-widest uppercase text-xs">Best For</th>
+              <th class="text-left py-4 px-4 text-red-400 font-semibold tracking-widest uppercase text-xs">Best Season</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-800">
+            <tr class="hover:bg-gray-900 transition-colors">
+              <td class="py-4 px-4 text-red-500 font-cinzel font-bold">01</td>
+              <td class="py-4 px-4 text-white font-semibold">Issyk-Kul Lake</td>
+              <td class="py-4 px-4 text-gray-400">Swimming, scenic views, eagle hunting</td>
+              <td class="py-4 px-4 text-gray-400"><span class="bg-red-900 text-red-300 text-xs px-2 py-1 rounded-full">June – September</span></td>
+            </tr>
+            <tr class="hover:bg-gray-900 transition-colors">
+              <td class="py-4 px-4 text-red-500 font-cinzel font-bold">02</td>
+              <td class="py-4 px-4 text-white font-semibold">Ala-Archa National Park</td>
+              <td class="py-4 px-4 text-gray-400">Hiking, climbing, nature day trips</td>
+              <td class="py-4 px-4 text-gray-400"><span class="bg-green-900 text-green-300 text-xs px-2 py-1 rounded-full">Year-Round</span></td>
+            </tr>
+            <tr class="hover:bg-gray-900 transition-colors">
+              <td class="py-4 px-4 text-red-500 font-cinzel font-bold">03</td>
+              <td class="py-4 px-4 text-white font-semibold">Song-Kul Lake</td>
+              <td class="py-4 px-4 text-gray-400">Yurt camping, horseback riding, stargazing</td>
+              <td class="py-4 px-4 text-gray-400"><span class="bg-red-900 text-red-300 text-xs px-2 py-1 rounded-full">June – September</span></td>
+
+            </tr>
+            <tr class="hover:bg-gray-900 transition-colors">
+              <td class="py-4 px-4 text-red-500 font-cinzel font-bold">04</td>
+              <td class="py-4 px-4 text-white font-semibold">Osh City</td>
+              <td class="py-4 px-4 text-gray-400">History, culture, food, UNESCO sights</td>
+              <td class="py-4 px-4 text-gray-400"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-1 rounded-full">April – October</span></td>
+            </tr>
+            <tr class="hover:bg-gray-900 transition-colors">
+              <td class="py-4 px-4 text-red-500 font-cinzel font-bold">05</td>
+              <td class="py-4 px-4 text-white font-semibold">Tash Rabat Caravanserai</td>
+              <td class="py-4 px-4 text-gray-400">Silk Road history, nomadic culture, remote adventure</td>
+              <td class="py-4 px-4 text-gray-400"><span class="bg-red-900 text-red-300 text-xs px-2 py-1 rounded-full">June – September</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-cinzel text-4xl font-bold text-white mb-6">Your Adventure Awaits</h2>
+      <p class="text-gray-400 text-lg mb-10">Kyrgyzstan is one of the world's last truly wild frontiers. Come before the secret gets out.</p>
+      <a href="culture.html" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-10 py-4 rounded-full transition-all uppercase tracking-widest text-sm inline-block">
+        Explore Kyrgyzstan's Culture
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+             <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+          </div>
+          <span class="font-cinzel font-bold text-white">Discover Kyrgyzstan</span>
+        </div>
+        <div class="flex gap-8 text-sm text-gray-500">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="destinations.html" class="hover:text-white transition-colors">Destinations</a>
+          <a href="culture.html" class="hover:text-white transition-colors">Culture</a>
+          <a href="about.html" class="hover:text-white transition-colors">About</a>
+        </div>
+        <p class="text-gray-600 text-sm">Virtual Exploration Project · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function scrollTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Update active nav dot on scroll
+    const sections = ['issyk-kul', 'ala-archa', 'song-kul', 'osh', 'tash-rabat'];
+    const dots = document.querySelectorAll('.nav-dot');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 200) {
+          current = id;
+        }
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', sections[i] === current);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Discover Kyrgyzstan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #e5e7eb;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    .hero-bg {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(13,17,23,0.3) 0%,
+        rgba(13,17,23,0.6) 60%,
+        rgba(13,17,23,1) 100%
+      ),
+      url('https://upload.wikimedia.org/wikipedia/commons/4/42/Bishkek_City%27s_business_center.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(220, 38, 38, 0.2);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active::after { width: 100%; }
+
+    .flag-sun {
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .section-divider {
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      height: 1px;
+      border: none;
+    }
+
+    .glow-red {
+      text-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(220,38,38,0.08) 0%, rgba(13,17,23,0) 60%);
+      border: 1px solid rgba(220,38,38,0.2);
+    }
+
+    .quick-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-red-900 border-opacity-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-cinzel font-bold text-white text-lg tracking-wider">KYRGYZSTAN</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link active text-sm font-medium text-white tracking-widest uppercase">Home</a>
+        <a href="destinations.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Destinations</a>
+        <a href="culture.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Culture</a>
+        <a href="about.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">About</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden text-gray-400 hover:text-white" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4">
+      <a href="index.html" class="text-white text-sm tracking-widest uppercase">Home</a>
+      <a href="about.html" class="text-gray-400 text-sm tracking-widest uppercase">About</a>
+      <a href="culture.html" class="text-gray-400 text-sm tracking-widest uppercase">Culture</a>
+      <a href="destinations.html" class="text-gray-400 text-sm tracking-widest uppercase">Destinations</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-screen flex flex-col justify-end pb-24 pt-32 px-6">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="max-w-3xl">
+        <p class="text-red-400 text-sm font-medium tracking-widest uppercase mb-4">Central Asia's Hidden Gem</p>
+        <h1 class="font-cinzel text-6xl md:text-8xl font-black text-white leading-none glow-red mb-6">
+          Discover<br/>
+          <span class="text-red-500">Kyrgyzstan</span>
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mb-10">
+          A land of soaring mountains, ancient nomadic traditions, and breathtaking alpine lakes. 
+          Explore the Switzerland of Central Asia  where the Silk Road meets the sky.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="destinations.html" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 uppercase tracking-widest text-sm">
+            Explore Destinations
+          </a>
+          <a href="about.html" class="border border-white border-opacity-40 hover:border-red-500 text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 uppercase tracking-widest text-sm">
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500">
+      <span class="text-xs tracking-widest uppercase">Scroll</span>
+      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- QUICK STATS -->
+  <section class="py-20 px-6 bg-black bg-opacity-60">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="stat-card rounded-2xl p-6 text-center">
+          <p class="font-cinzel text-3xl md:text-4xl font-bold text-red-500 mb-2">6.5M</p>
+          <p class="text-gray-400 text-sm tracking-wider uppercase">Population</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 text-center">
+          <p class="font-cinzel text-3xl md:text-4xl font-bold text-red-500 mb-2">199K</p>
+          <p class="text-gray-400 text-sm tracking-wider uppercase">km² Area</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 text-center">
+          <p class="font-cinzel text-3xl md:text-4xl font-bold text-red-500 mb-2">90%</p>
+          <p class="text-gray-400 text-sm tracking-wider uppercase">Mountainous</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 text-center">
+          <p class="font-cinzel text-3xl md:text-4xl font-bold text-red-500 mb-2">1,923</p>
+          <p class="text-gray-400 text-sm tracking-wider uppercase">Mountain Lakes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- HIGHLIGHTS SECTION -->
+  <section class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-3">Why Visit</p>
+        <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-white">The Land of Wonders</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="card-hover bg-gray-900 rounded-3xl overflow-hidden border border-gray-800">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Alpine_meadows_and_snow-covered_peaks_in_Khan_Tengri_Nature_Park%2C_Tien_Shan.jpg"
+            alt="Tian Shan Mountains"
+            class="quick-card-img"
+          />
+          <div class="p-6">
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Majestic Mountains</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              With over 85 distinct mountain ranges covering 70% of its territory, Kyrgyzstan is truly a mountaineer's paradise. 
+              The Tian Shan peaks reach up to 7,439 meters above sea level.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-hover bg-gray-900 rounded-3xl overflow-hidden border border-gray-800">
+          <img
+            src="https://brokennavigation.com/wp-content/uploads/2023/07/Kyrgyzstan_Song_Kol_lake_yurt_camp_3.jpg"
+            alt="Song Kul"
+            class="quick-card-img"
+          />
+          <div class="p-6">
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Nomadic Heritage</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Experience a living culture of nomadic traditions  stay in a yurt, watch eagle hunting, 
+              and witness the World Nomad Games that celebrate centuries-old customs.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-hover bg-gray-900 rounded-3xl overflow-hidden border border-gray-800">
+          <img
+            src="https://doctourkyrgyz.com/wp-content/uploads/2025/01/Issyk-Kul-lake.jpg"
+            alt="Issyk-Kul Lake"
+            class="quick-card-img"
+          />
+          <div class="p-6">
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Alpine Lakes</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Home to 1,923 mountain lakes including Issyk-Kul  the second-largest alpine lake on Earth. 
+              These crystalline waters offer swimming, boating, and unforgettable scenery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- QUICK FACTS BANNER -->
+  <section class="py-16 px-6 bg-red-900 bg-opacity-20 border-y border-red-900 border-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+        <div>
+          <p class="font-cinzel text-lg font-bold text-white mb-2">Horse Culture</p>
+          <p class="text-gray-400 text-sm">Equestrian traditions are central to Kyrgyz identity  from racing to the epic buzkashi game.</p>
+        </div>
+        <div>
+          <p class="font-cinzel text-lg font-bold text-white mb-2">Epic of Manas</p>
+          <p class="text-gray-400 text-sm">The world's longest oral epic poem at 500,000 lines  20x longer than Homer's Odyssey.</p>
+        </div>
+        <div>
+          <p class="font-cinzel text-lg font-bold text-white mb-2">Yurt Camps</p>
+          <p class="text-gray-400 text-sm">Stay overnight in traditional felt yurts under millions of stars in the highland pastures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-28 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-cinzel text-4xl md:text-5xl font-bold text-white mb-6">
+        Ready to Explore<br/><span class="text-red-500">The World's Best Kept Secret?</span>
+      </h2>
+      <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+        Ranked the 5th best adventure travel destination on Earth by the British Backpacker Society. 
+        Kyrgyzstan awaits with open arms and spectacular wilderness.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="destinations.html" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-10 py-4 rounded-full transition-all uppercase tracking-widest text-sm">
+          Start Exploring
+        </a>
+        <a href="culture.html" class="border border-gray-600 hover:border-red-500 text-gray-300 hover:text-white font-semibold px-10 py-4 rounded-full transition-all uppercase tracking-widest text-sm">
+          Culture
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+             <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+          </div>
+          <span class="font-cinzel font-bold text-white">Discover Kyrgyzstan</span>
+        </div>
+        <div class="flex gap-8 text-sm text-gray-500">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="destinations.html" class="hover:text-white transition-colors">Destinations</a>
+          <a href="culture.html" class="hover:text-white transition-colors">Culture</a>
+          <a href="about.html" class="hover:text-white transition-colors">About</a>
+        </div>
+        <p class="text-gray-600 text-sm">Virtual Exploration Project · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+
+</body>
+</html>

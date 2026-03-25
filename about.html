@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Kyrgyzstan | Discover Kyrgyzstan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #e5e7eb;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    .page-hero {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(13,17,23,0.5) 0%,
+        rgba(13,17,23,0.8) 60%,
+        rgba(13,17,23,1) 100%
+      ),
+      url('https://media.gadventures.com/media-server/image_library/KyrgyzstanSongKulTravellers-GaryArndtDSC06167.jpg.jpg');
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active::after { width: 100%; }
+
+    .section-divider {
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      height: 1px;
+      border: none;
+    }
+
+    .flag-sun {
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, rgba(220,38,38,0.06) 0%, rgba(17,24,39,0) 60%);
+      border: 1px solid rgba(220,38,38,0.15);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .info-card:hover {
+      border-color: rgba(220,38,38,0.4);
+      transform: translateY(-3px);
+    }
+
+    .tag {
+      background: rgba(220,38,38,0.15);
+      border: 1px solid rgba(220,38,38,0.3);
+      color: #fca5a5;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #dc2626, rgba(220,38,38,0.1));
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-red-900 border-opacity-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-cinzel font-bold text-white text-lg tracking-wider">KYRGYZSTAN</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Home</a>
+        <a href="destinations.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Destinations</a>
+        <a href="culture.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Culture</a>
+        <a href="about.html" class="nav-link active text-sm font-medium text-white tracking-widest uppercase">About</a>
+      </div>
+      <button class="md:hidden text-gray-400 hover:text-white" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4">
+      <a href="index.html" class="text-gray-400 text-sm tracking-widest uppercase">Home</a>
+      <a href="about.html" class="text-white text-sm tracking-widest uppercase">About</a>
+      <a href="culture.html" class="text-gray-400 text-sm tracking-widest uppercase">Culture</a>
+      <a href="destinations.html" class="text-gray-400 text-sm tracking-widest uppercase">Destinations</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-40 pb-24 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-red-400 text-xs tracking-widest uppercase font-semibold mb-4">An Overview</p>
+      <h1 class="font-cinzel text-5xl md:text-7xl font-black text-white mb-6">About Kyrgyzstan</h1>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        A landlocked republic in the heart of Central Asia, forged by mountains, shaped by nomads, and written into history by the Silk Road.
+      </p>
+    </div>
+  </section>
+
+  <!-- GEOGRAPHY -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-16 items-center">
+        <!-- Text -->
+        <div class="flex-1">
+          <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Geography</p>
+          <h2 class="font-cinzel text-4xl font-bold text-white mb-6">The Mountain Republic</h2>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            Kyrgyzstan is a landlocked country in Central Asia bordered by Kazakhstan to the north, China to the east, 
+            Tajikistan to the south, and Uzbekistan to the west. Most of its borders trace along mountain crests, making it 
+            one of the most topographically dramatic nations on Earth.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            Over <span class="text-red-400 font-semibold">85 distinct mountain ranges</span> cover more than 70% of the country's territory, 
+            earning it the nickname "Switzerland of Central Asia." The Tian Shan ("Heavenly Mountains") system dominates the landscape, 
+            stretching 2,500 km between Kyrgyzstan and China. The highest peak, <span class="text-red-400 font-semibold">Jengish Chokusu</span>, 
+            soars to 7,439 meters above sea level.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="info-card rounded-xl p-4">
+              <p class="text-red-400 font-bold text-lg font-cinzel">7,439 m</p>
+              <p class="text-gray-500 text-xs mt-1">Highest Peak (Jengish Chokusu)</p>
+            </div>
+            <div class="info-card rounded-xl p-4">
+              <p class="text-red-400 font-bold text-lg font-cinzel">199,951 km²</p>
+              <p class="text-gray-500 text-xs mt-1">Total Land Area</p>
+            </div>
+            <div class="info-card rounded-xl p-4">
+              <p class="text-red-400 font-bold text-lg font-cinzel">1,923</p>
+              <p class="text-gray-500 text-xs mt-1">Mountain Lakes</p>
+            </div>
+            <div class="info-card rounded-xl p-4">
+              <p class="text-red-400 font-bold text-lg font-cinzel">Bishkek</p>
+              <p class="text-gray-500 text-xs mt-1">Capital City (pop. 1.1M)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Illustration -->
+        <div class="flex-1">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Central_Tian_Shan_mountains.jpg"
+              alt="Tian Shan Mountains"
+              class="w-full h-80 object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent">
+            <div class="absolute bottom-0 left-0 p-6">
+              <p class="text-white font-cinzel font-bold">The Tian Shan Range</p>
+              <p class="text-gray-400 text-sm">"Heavenly Mountains" spanning Kyrgyzstan's heartland</p>
+            </div>
+          </div>
+        </div>
+        </section>
+
+        <section class="pb-20 px-6">
+          <div class="max-w-7xl mx-auto">
+            <p class="text-gray-500 text-xs tracking-widest uppercase font-semibold mb-6 text-center">Bordering Nations</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center transition-transform hover:scale-105">
+                <p class="text-2xl mb-2">🇰🇿</p>
+                <p class="text-white font-medium text-sm">Kazakhstan</p>
+                <p class="text-gray-500 text-xs">North</p>
+              </div>
+              <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center transition-transform hover:scale-105">
+                <p class="text-2xl mb-2">🇨🇳</p>
+                <p class="text-white font-medium text-sm">China</p>
+                <p class="text-gray-500 text-xs">East</p>
+              </div>
+              <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center transition-transform hover:scale-105">
+                <p class="text-2xl mb-2">🇹🇯</p>
+                <p class="text-white font-medium text-sm">Tajikistan</p>
+                <p class="text-gray-500 text-xs">South</p>
+              </div>
+              <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center transition-transform hover:scale-105">
+                <p class="text-2xl mb-2">🇺🇿</p>
+                <p class="text-white font-medium text-sm">Uzbekistan</p>
+                <p class="text-gray-500 text-xs">West</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- LANGUAGE -->
+  <section class="py-20 px-6 bg-black bg-opacity-30">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Communication</p>
+        <h2 class="font-cinzel text-4xl font-bold text-white">Languages of Kyrgyzstan</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="info-card rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div>
+              <h3 class="font-cinzel text-xl font-bold text-white">Kyrgyz</h3>
+              <p class="text-red-400 text-xs tracking-widest uppercase">Official Language</p>
+            </div>
+          </div>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            Kyrgyz is a Turkic language belonging to the Kipchak group. It is the primary language of the Kyrgyz people 
+            and is written using the Cyrillic script (though the Roman alphabet was also used from 1928–1940 and reintroduced after 1992).
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag text-xs px-3 py-1 rounded-full">Turkic Family</span>
+            <span class="tag text-xs px-3 py-1 rounded-full">Cyrillic Script</span>
+            <span class="tag text-xs px-3 py-1 rounded-full">~4.5M speakers</span>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div>
+              <h3 class="font-cinzel text-xl font-bold text-white">Russian</h3>
+              <p class="text-red-400 text-xs tracking-widest uppercase">Co-Official Language</p>
+            </div>
+          </div>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            Russian serves as the co-official language, widely spoken in urban areas and business settings. 
+            It remains a vital language of trade, government, and inter-ethnic communication due to Soviet legacy.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag text-xs px-3 py-1 rounded-full">Soviet Legacy</span>
+            <span class="tag text-xs px-3 py-1 rounded-full">Urban Majority</span>
+            <span class="tag text-xs px-3 py-1 rounded-full">Business Language</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Languages -->
+      <div class="mt-8 max-w-4xl mx-auto info-card rounded-2xl p-8">
+        <h3 class="font-cinzel text-xl font-bold text-white mb-4">Other Languages Spoken</h3>
+        <p class="text-gray-400 leading-relaxed mb-6">
+          Due to Kyrgyzstan's multicultural population, several minority languages are also present, including Uzbek, 
+          Dungan (spoken by Chinese Muslims who settled in the 19th century), Ukrainian, and various other Turkic dialects. 
+          The city of Osh in the south has a large Uzbek-speaking population.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-gray-900 rounded-xl p-4 text-center">
+            <p class="text-white font-semibold">Uzbek</p>
+            <p class="text-gray-500 text-xs">Southern regions</p>
+          </div>
+          <div class="bg-gray-900 rounded-xl p-4 text-center">
+            <p class="text-white font-semibold">Dungan</p>
+            <p class="text-gray-500 text-xs">Karakol area</p>
+          </div>
+          <div class="bg-gray-900 rounded-xl p-4 text-center">
+            <p class="text-white font-semibold">Uyghur</p>
+            <p class="text-gray-500 text-xs">Eastern regions</p>
+          </div>
+          <div class="bg-gray-900 rounded-xl p-4 text-center">
+            <p class="text-white font-semibold">Ukrainian</p>
+            <p class="text-gray-500 text-xs">Urban minorities</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- LEISURE ACTIVITIES -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Things to Do</p>
+        <h2 class="font-cinzel text-4xl font-bold text-white">Leisure Activities</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">From daring mountain adventures to serene cultural experiences, Kyrgyzstan offers something for every traveler.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Activity Cards -->
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Trekking & Hiking</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Traverse the Tian Shan on routes ranging from day hikes to multi-week expeditions. The Ala-Köl pass and Ak-Suu Transverse are legendary.</p>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Horseback Riding</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Horse trekking is the quintessential Kyrgyz experience. Ride to Song-Kul Lake, through mountain passes, or join traditional horse games.</p>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Rock Climbing</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">World-class climbing routes in Karakol and Ala-Archa. Peak Lenin (7,134m) is considered one of the most accessible 7,000m peaks globally.</p>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Lake Swimming</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Issyk-Kul's sandy beaches attract thousands each summer. The lake never freezes despite its altitude, earning its name "warm lake."</p>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Skiing</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Winter sports are a growing attraction in the Tian Shan mountains. The Karakol ski base offers excellent runs at affordable prices.</p>
+          </div>
+        </div>
+
+        <div class="info-card rounded-2xl p-6 flex gap-4">
+          <div>
+            <h3 class="font-semibold text-white mb-2">Eagle Hunting</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Witness the ancient Kyrgyz art of hunting with trained eagles  a UNESCO-recognized tradition best experienced near Bokonbayevo on Issyk-Kul's southern shore.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK FACTS BOX -->
+  <section class="py-16 px-6 bg-black bg-opacity-40 border-t border-b border-gray-800">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Fast Facts</p>
+          <h2 class="font-cinzel text-3xl font-bold text-white mb-8">Kyrgyzstan at a Glance</h2>
+          <div class="space-y-4">
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Capital</span>
+              <span class="text-white font-medium">Bishkek</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Population</span>
+              <span class="text-white font-medium">~6.5 million</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Currency</span>
+              <span class="text-white font-medium">Kyrgyzstani Som (KGS)</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Religion</span>
+              <span class="text-white font-medium">~75% Muslim, minority Christian</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Independence</span>
+              <span class="text-white font-medium">August 31, 1991 (from USSR)</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-800 pb-3">
+              <span class="text-gray-500">Time Zone</span>
+              <span class="text-white font-medium">UTC+6 (no DST)</span>
+            </div>
+            <div class="flex justify-between pb-3">
+              <span class="text-gray-500">Climate</span>
+              <span class="text-white font-medium">Continental, varies by altitude</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="relative rounded-2xl overflow-hidden h-64">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Flag_of_Kyrgyzstan.svg"
+              alt="Flag of Kyrgyzstan" class="w-full h-full object-cover"/>
+          </div>
+          <p class="text-gray-500 text-sm text-center">
+            The red flag features a yellow sun with 40 rays  representing the 40 tribes united by the hero Manas. 
+            The sun's center displays a tündük, the crown of a traditional yurt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+             <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+          </div>
+          <span class="font-cinzel font-bold text-white">Discover Kyrgyzstan</span>
+        </div>
+        <div class="flex gap-8 text-sm text-gray-500">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="destinations.html" class="hover:text-white transition-colors">Destinations</a>
+          <a href="culture.html" class="hover:text-white transition-colors">Culture</a>
+          <a href="about.html" class="hover:text-white transition-colors">About</a>
+        </div>
+        <p class="text-gray-600 text-sm">Virtual Exploration Project · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

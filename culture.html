@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Culture | Discover Kyrgyzstan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #e5e7eb;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    .page-hero {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(13,17,23,0.4) 0%,
+        rgba(13,17,23,0.75) 50%,
+        rgba(13,17,23,1) 100%
+      ),
+      url('https://www.continents.us/wp-content/uploads/2024/08/Kyrgyzstan-Nomadic-culture-studies-Bishkek-Kyrgyzstan.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active::after { width: 100%; }
+
+    .section-divider {
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      height: 1px;
+      border: none;
+    }
+
+    .food-card {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid rgba(75, 85, 99, 0.3);
+      transition: all 0.3s ease;
+    }
+    .food-card:hover {
+      border-color: rgba(220, 38, 38, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .culture-strip {
+      background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(0,0,0,0));
+      border-left: 3px solid #dc2626;
+    }
+
+    .badge {
+      background: rgba(220,38,38,0.15);
+      border: 1px solid rgba(220,38,38,0.3);
+      color: #fca5a5;
+    }
+
+    .mosaic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 8px;
+    }
+    .mosaic-grid .tall {
+      grid-row: span 2;
+    }
+
+    .flag-sun {
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-red-900 border-opacity-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-cinzel font-bold text-white text-lg tracking-wider">KYRGYZSTAN</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Home</a>
+        <a href="destinations.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">Destinations</a>
+        <a href="culture.html" class="nav-link active text-sm font-medium text-white tracking-widest uppercase">Culture</a>
+        <a href="about.html" class="nav-link text-sm font-medium text-gray-400 hover:text-white tracking-widest uppercase transition-colors">About</a>
+      </div>
+      <button class="md:hidden text-gray-400 hover:text-white" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4">
+      <a href="index.html" class="text-gray-400 text-sm tracking-widest uppercase">Home</a>
+      <a href="about.html" class="text-gray-400 text-sm tracking-widest uppercase">About</a>
+      <a href="culture.html" class="text-white text-sm tracking-widest uppercase">Culture</a>
+      <a href="destinations.html" class="text-gray-400 text-sm tracking-widest uppercase">Destinations</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-40 pb-24 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-red-400 text-xs tracking-widest uppercase font-semibold mb-4">Traditions & Identity</p>
+      <h1 class="font-cinzel text-5xl md:text-7xl font-black text-white mb-6">Kyrgyz Culture</h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+        A tapestry of nomadic heritage, Islamic traditions, Soviet history, and modern identity  woven together over centuries on the Silk Road.
+      </p>
+    </div>
+  </section>
+
+  <!-- CULTURE OVERVIEW -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-16 items-start">
+        <div class="flex-1">
+          <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Who Are The Kyrgyz?</p>
+          <h2 class="font-cinzel text-4xl font-bold text-white mb-6">A Nomadic Soul</h2>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            The Kyrgyz people are a Turkic Muslim ethnic group with deeply rooted nomadic traditions. For centuries, 
+            Kyrgyz clans moved seasonally between high mountain pastures (called jailoos) and lowland valleys, 
+            living in portable felt dwellings called <span class="text-red-400 font-semibold">yurts</span>.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            Though Soviet-era collectivization changed daily life dramatically, many Kyrgyz families still spend 
+            summers in yurts on alpine pastures, maintaining a living connection to their ancestral way of life. 
+            Hospitality is deeply ingrained  guests are considered sacred, often welcomed with a cooked sheep's head as a mark of honor.
+          </p>
+
+          <div class="space-y-4">
+            <div class="culture-strip rounded-r-xl p-5">
+              <h4 class="text-white font-semibold mb-1">Tribalism & Clan Identity</h4>
+              <p class="text-gray-400 text-sm">Kyrgyz identity is tied to clan lineage. The national flag's 40 sun rays represent the 40 tribes united by the legendary warrior hero, Manas.</p>
+            </div>
+            <div class="culture-strip rounded-r-xl p-5">
+              <h4 class="text-white font-semibold mb-1">The Yurt: Symbol of Home</h4>
+              <p class="text-gray-400 text-sm">The tündük (yurt crown) appears on the national flag and is central to Kyrgyz identity  representing warmth, community, and the sky above.</p>
+            </div>
+            <div class="culture-strip rounded-r-xl p-5">
+              <h4 class="text-white font-semibold mb-1">Islamic Traditions</h4>
+              <p class="text-gray-400 text-sm">Around 75% of the population is Muslim, practicing a blend of Islam and pre-Islamic animist traditions inherited from their nomadic ancestors.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image mosaic -->
+        <div class="flex-1">
+          <div class="mosaic-grid">
+            <div class="tall rounded-2xl overflow-hidden">
+              <img src="https://rees.sas.upenn.edu/sites/default/files/styles/spotlight_node/public/Kyrgyz_yurt.jpg?itok=wpPnPML3"
+                alt="Yurt" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://img.taipeitimes.com/images/2007/04/22/20070421182046.jpeg"
+                alt="Horsemen" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+              <img src="https://www.ecieco.org/Content/media/image/2025/10/WhatsApp%20Image%202025-10-24%20at%2017.42.41_10736.jpeg"
+                alt="Kalpak hat" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+          <p class="text-gray-600 text-xs text-center mt-3">Traditional yurts, horsemen, and the iconic kalpak hat</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- THE EPIC OF MANAS -->
+  <section class="py-20 px-6 bg-black bg-opacity-40">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row gap-10 items-center">
+        <div class="flex-1 text-center md:text-left">
+          <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Cultural Treasure</p>
+          <h2 class="font-cinzel text-4xl font-bold text-white mb-6">The Epic of Manas</h2>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            At the very heart of Kyrgyz cultural identity lies the <span class="text-red-400 font-semibold">Epic of Manas</span>  
+            the world's longest oral epic poem with over 500,000 lines, making it 20 times longer than Homer's Odyssey.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            The epic chronicles the life of the warrior hero Manas, who united Kyrgyz tribes against foreign invaders. 
+            It is recognized on UNESCO's Intangible Cultural Heritage List and is performed by specialist storytellers called <span class="text-red-400 font-semibold">Manaschi</span>.
+          </p>
+          <p class="text-gray-400 leading-relaxed">
+            Statues of Manas dot every city, streets are named in his honor, and the international airport in Bishkek bears his name. 
+            Even the flag's 40 sun rays honor the 40 tribes he united.
+          </p>
+        </div>
+        <div class="flex-1 grid grid-cols-3 gap-4 text-center">
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <p class="font-cinzel text-3xl font-bold text-red-500 mb-2">500K</p>
+            <p class="text-gray-400 text-sm">Lines of verse</p>
+          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <p class="font-cinzel text-3xl font-bold text-red-500 mb-2">20x</p>
+            <p class="text-gray-400 text-sm">Longer than the Odyssey</p>
+          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <p class="font-cinzel text-3xl font-bold text-red-500 mb-2">UNESCO</p>
+            <p class="text-gray-400 text-sm">Heritage listed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- FOOD & CUISINE -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Taste of Kyrgyzstan</p>
+        <h2 class="font-cinzel text-4xl font-bold text-white">Famous Delicacies</h2>
+        <p class="text-gray-500 mt-4 max-w-xl mx-auto">Hearty, meat-centric, and deeply flavorful  Kyrgyz cuisine reflects the nomadic lifestyle with an emphasis on lamb, horse meat, and dairy.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Beshbarmak -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-red-900 to-gray-900 flex items-center justify-center text-7xl">
+            <img src="https://doctourkyrgyz.com/wp-content/uploads/2025/01/%D0%94%D0%B5%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5-%D1%81%D0%B2%D1%8F%D0%B7%D0%B8-12.jpg"
+                alt="Beshbarmak" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Beshbarmak</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">National Dish</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              The literal translation is "five fingers"  this dish of boiled lamb or horse meat served over flat pasta noodles 
+              is traditionally eaten with the hands. It is the centerpiece of any Kyrgyz feast or celebration.
+            </p>
+          </div>
+        </div>
+
+        <!-- Plov -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-yellow-900 to-gray-900 flex items-center justify-center text-7xl"> 
+            <img src="https://too.kg/en/wp-content/uploads/%D0%9F%D0%BB%D0%BE%D0%B2-600x400.jpg"
+                alt="Plov" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Plov</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">Everyday Staple</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              A fragrant pilaf of rice, carrots, onions, and seasoned meat (usually lamb or beef), plov is deeply ingrained 
+              across Central Asia. The version in Osh is particularly celebrated as among the best in the region.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kymyz -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-blue-900 to-gray-900 flex items-center justify-center text-7xl">
+             <img src="https://indyguide-web-development.s3.us-east-2.amazonaws.com/articles/National--Traditional-Cuisine-And-Drinks-1601925848847.jpg"
+                alt="Kymyz" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Kymyz</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">Traditional Drink</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Fermented mare's milk, lightly alcoholic and slightly tart  kymyz is the iconic Kyrgyz drink. 
+              Nomadic families produce it fresh in summer when mares are lactating. It holds deep cultural and medicinal significance.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lepeshka -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-orange-900 to-gray-900 flex items-center justify-center text-7xl"> 
+            <img src="https://en.kabar.kg/media/images/lepeshka-iz-tandyra.2e16d0ba.form.2e16d0ba.fill-1200x630.png"
+                alt="Lepeshka" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Lepeshka</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">Bread</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Round, flat, and oven-baked  lepeshka is the staple bread of Kyrgyzstan, served at every meal. 
+              Fresh from a tandoor oven, it is considered sacred and should never be placed face-down or on the floor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Shashlik -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-red-800 to-gray-900 flex items-center justify-center text-7xl">
+             <img src="https://www.netcostmarket.com/wp-content/uploads/2019/04/grilled-meat-skewers-KNGXP4A.jpg"
+                alt="Shashlik" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Shashlik</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">Street Food</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Skewered and grilled meat  lamb or beef  marinated in spices and cooked over charcoal. 
+              Found at every bazaar and roadside stand, shashlik is the go-to street food snack across Kyrgyzstan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chuchvara -->
+        <div class="food-card rounded-2xl overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-green-900 to-gray-900 flex items-center justify-center text-7xl">
+             <img src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/chuchvara.jpg"
+                alt="Chuchvara" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-cinzel text-xl font-bold text-white">Manti & Samsa</h3>
+              <span class="badge text-xs px-2 py-1 rounded-full">Dumplings</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Manti are large steamed dumplings filled with spiced lamb and onion. Samsa are baked pastries stuffed 
+              with meat or vegetables  beloved snacks found fresh and hot in every bazaar across the country.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider mx-12"/>
+
+  <!-- TRADITIONS & CUSTOMS -->
+  <section class="py-20 px-6 bg-black bg-opacity-40">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Customs & Celebrations</p>
+        <h2 class="font-cinzel text-4xl font-bold text-white">Traditions & Festivals</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 flex gap-5">
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">World Nomad Games</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Held biennially near Issyk-Kul, this international festival showcases traditional nomadic sports 
+              like kok-boru (horse polo with a goat carcass), eagle hunting, wrestling, and archery. It draws 
+              competitors from dozens of countries and attracts thousands of spectators.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 flex gap-5">
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Music & The Komuz</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              The komuz  a three-stringed lute  is the soul of Kyrgyz music. Played during celebrations, 
+              storytelling sessions, and the epic recitations of Manas, it creates haunting melodies that 
+              have echoed across the steppe for centuries.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 flex gap-5">
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Nowruz  New Year</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Celebrated on March 21st, Nowruz marks the Persian New Year and spring equinox. 
+              Kyrgyz communities gather for feasts, horse games, traditional sports, and music  
+              it is one of the most joyful public holidays of the year.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 flex gap-5">
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-white mb-3">Felt Crafts (Shyrdak)</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Traditional felt-making is a prized art form  women craft colorful wool felt rugs called 
+              <em>shyrdak</em> with intricate geometric patterns. Each piece tells a story of the maker's 
+              clan, region, and heritage. They are sold at bazaars as highly prized souvenirs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOTHING & APPEARANCE -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row gap-10 items-center">
+        <div class="flex-1">
+          <p class="text-red-500 text-xs tracking-widest uppercase font-semibold mb-4">Traditional Dress</p>
+          <h2 class="font-cinzel text-4xl font-bold text-white mb-6">The Kalpak & Traditional Wear</h2>
+          <p class="text-gray-400 leading-relaxed mb-5">
+            The most recognizable symbol of Kyrgyz identity is the <span class="text-red-400 font-semibold">kalpak</span>  
+            a tall white felt hat worn by men. It is considered a sacred object; the four sides represent water, fire, earth, and air. 
+            UNESCO recognized kalpak-making as Intangible Cultural Heritage in 2019.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-5">
+            Women traditionally wear beautifully embroidered dresses and ornate silk garments for ceremonies. 
+            Elaborate headpieces called <span class="text-red-400 font-semibold">elechek</span>  white cloth wrapped around 
+            the head  signify a woman's marital status and are still worn at traditional events.
+          </p>
+          <p class="text-gray-400 leading-relaxed">
+            Modern Kyrgyz urban dwellers typically dress in Western clothing, but traditional dress is worn with 
+            great pride during festivals, weddings, and national holidays.
+          </p>
+        </div>
+        <div class="flex-1 grid grid-cols-2 gap-4">
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center">
+            <h4 class="font-cinzel text-lg font-bold text-white mb-2">Kalpak</h4>
+            <p class="text-gray-500 text-sm">White felt hat  sacred symbol of Kyrgyz manhood and cultural identity</p>
+          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center">
+            <h4 class="font-cinzel text-lg font-bold text-white mb-2">Elechek</h4>
+            <p class="text-gray-500 text-sm">Traditional women's white headwrap  symbol of dignity and marital status</p>
+          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center">
+            <h4 class="font-cinzel text-lg font-bold text-white mb-2">Shyrdak</h4>
+            <p class="text-gray-500 text-sm">Handmade patterned felt rug  each design carries clan and regional meaning</p>
+          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center">
+            <h4 class="font-cinzel text-lg font-bold text-white mb-2">Ornate Silk</h4>
+            <p class="text-gray-500 text-sm">Silk garments decorated with geometric patterns  worn for ceremonies and celebrations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+             <svg viewBox="0 0 40 40" class="w-5 h-5 flag-sun" fill="white">
+            <circle cx="20" cy="20" r="8"/>
+            <g>
+              <line x1="20" y1="2" x2="20" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="30" x2="20" y2="38" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="20" x2="10" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="27" y1="27" x2="33" y2="33" stroke="white" stroke-width="2"/>
+              <line x1="33" y1="7" x2="27" y2="13" stroke="white" stroke-width="2"/>
+              <line x1="7" y1="33" x2="13" y2="27" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+          </div>
+          <span class="font-cinzel font-bold text-white">Discover Kyrgyzstan</span>
+        </div>
+        <div class="flex gap-8 text-sm text-gray-500">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="destinations.html" class="hover:text-white transition-colors">Destinations</a>
+          <a href="culture.html" class="hover:text-white transition-colors">Culture</a>
+          <a href="about.html" class="hover:text-white transition-colors">About</a>
+        </div>
+        <p class="text-gray-600 text-sm">Virtual Exploration Project · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
